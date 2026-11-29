@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeNet12)' == 'true'">net10.0;net11.0;net12.0</TargetFrameworks>
     <RootNamespace>Cdax.Aludel</RootNamespace>
     <Description>Contracts for Aludel: secret store, key-encryption-key provider, policy, audit and persistence ports.</Description>
     <IsAotCompatible>true</IsAotCompatible>
