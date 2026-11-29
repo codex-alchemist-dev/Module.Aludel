@@ -28,6 +28,16 @@ dotnet format style Cdax.Aludel.slnx --verify-no-changes
 
 Requires .NET 11 (see `global.json`). `Cdax.Core` supplies `Principal` and `Scope` and is a git submodule under `external/Cdax.Core`. Clone with `git clone --recurse-submodules https://github.com/codex-alchemist-dev/module.aludel`, or run `git submodule update --init` after a plain clone.
 
+## Cdax.Core path
+
+`Cdax.Core` is referenced by `$(CdaxCorePath)`. It defaults to the submodule at `external/Cdax.Core`. A host that already builds Cdax.Core passes its own path as a global property:
+
+```
+dotnet build Cdax.Aludel.slnx -c Release -p:CdaxCorePath=/path/to/Cdax.Core
+```
+
+A value set in the host's own `Directory.Build.props` does not reach this module, so the host must pass it on the command line or in its build script.
+
 ## Licence
 
 AGPL-3.0-only. See `LICENSE`.
