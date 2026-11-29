@@ -26,7 +26,7 @@ dotnet format whitespace Cdax.Aludel.slnx --verify-no-changes
 dotnet format style Cdax.Aludel.slnx --verify-no-changes
 ```
 
-Requires .NET 11 (see `global.json`). `Cdax.Core` supplies `Principal` and `Scope` and is referenced as a sibling project, so clone through the catalogue with submodules: `git clone --recurse-submodules https://github.com/codex-alchemist-dev/Cdax.Modules.git`, then build `modules/Module.Aludel`.
+Requires .NET 11 (see `global.json`). `Cdax.Core` supplies `Principal` and `Scope` and is a git submodule under `external/Cdax.Core`. Clone with `git clone --recurse-submodules https://github.com/codex-alchemist-dev/module.aludel`, or run `git submodule update --init` after a plain clone.
 
 ## Licence
 
