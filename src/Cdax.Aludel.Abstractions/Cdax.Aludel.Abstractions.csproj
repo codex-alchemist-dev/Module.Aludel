@@ -6,6 +6,6 @@
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Cdax.Core" />
+    <ProjectReference Include="..\..\..\Cdax.Core\src\Cdax.Core\Cdax.Core.csproj" />
   </ItemGroup>
 </Project>
