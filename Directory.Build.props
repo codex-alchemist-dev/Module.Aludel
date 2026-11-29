@@ -29,9 +29,9 @@
 
   <PropertyGroup>
     <!--
-      Cdax.Core project. Defaults to the submodule. A host sets CdaxCorePath in its root Directory.Build.props
+      Cdax.Core repo root (a directory). Defaults to the submodule. A host sets CdaxCorePath in its root Directory.Build.props
       (chained above), or passes it as a global property, so one copy of Cdax.Core is loaded.
     -->
-    <CdaxCorePath Condition="'$(CdaxCorePath)' == ''">$(MSBuildThisFileDirectory)external/Cdax.Core/src/Cdax.Core/Cdax.Core.csproj</CdaxCorePath>
+    <CdaxCorePath Condition="'$(CdaxCorePath)' == ''">$(MSBuildThisFileDirectory)external/Cdax.Core</CdaxCorePath>
   </PropertyGroup>
 </Project>
