@@ -16,4 +16,8 @@
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
   </PropertyGroup>
+  <PropertyGroup>
+    <!-- Cdax.Core project. Defaults to the submodule. A host that already holds its own copy passes it as a global property: dotnet build -p:CdaxCorePath=<path>. A non-global value set in a host props file does not reach this module (MSBuild imports only the nearest Directory.Build.props). -->
+    <CdaxCorePath Condition="'$(CdaxCorePath)' == ''">$(MSBuildThisFileDirectory)external/Cdax.Core/src/Cdax.Core/Cdax.Core.csproj</CdaxCorePath>
+  </PropertyGroup>
 </Project>
