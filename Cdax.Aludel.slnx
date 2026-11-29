@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Cdax.Aludel.Abstractions/Cdax.Aludel.Abstractions.csproj" />
+  <Project Path="src/Cdax.Aludel/Cdax.Aludel.csproj" />
+  <Project Path="tests/Cdax.Aludel.Tests/Cdax.Aludel.Tests.csproj" />
+</Solution>

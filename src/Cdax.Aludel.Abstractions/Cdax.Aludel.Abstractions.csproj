@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Cdax.Aludel</RootNamespace>
+    <Description>Contracts for Aludel: secret store, key-encryption-key provider, policy, audit and persistence ports.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Cdax.Core" />
+  </ItemGroup>
+</Project>

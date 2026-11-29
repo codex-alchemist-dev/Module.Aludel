@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Cdax.Aludel</RootNamespace>
+    <Description>Aludel: a secret store with per-scope data keys, sealed under a key-encryption key, with audit-first access checks.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cdax.Aludel.Abstractions\Cdax.Aludel.Abstractions.csproj" />
+  </ItemGroup>
+</Project>
