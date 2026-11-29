@@ -1,4 +1,14 @@
 <Project>
+  <!--
+    Chain to a host repo's Directory.Build.props first. MSBuild imports only the nearest file, so without this
+    a module nested in a host (external/Module.Aludel) would not see the host's settings. Standalone, nothing
+    exists above this repo, so the import is skipped.
+  -->
+  <PropertyGroup>
+    <_AludelParentProps>$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))</_AludelParentProps>
+  </PropertyGroup>
+  <Import Project="$(_AludelParentProps)" Condition="'$(_AludelParentProps)' != ''" />
+
   <PropertyGroup>
     <!-- Library version (SemVer). The SDK appends +<commit> as build metadata. -->
     <VersionPrefix>0.1.0</VersionPrefix>
@@ -16,8 +26,12 @@
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
   </PropertyGroup>
+
   <PropertyGroup>
-    <!-- Cdax.Core project. Defaults to the submodule. A host that already holds its own copy passes it as a global property: dotnet build -p:CdaxCorePath=<path>. A non-global value set in a host props file does not reach this module (MSBuild imports only the nearest Directory.Build.props). -->
+    <!--
+      Cdax.Core project. Defaults to the submodule. A host sets CdaxCorePath in its root Directory.Build.props
+      (chained above), or passes it as a global property, so one copy of Cdax.Core is loaded.
+    -->
     <CdaxCorePath Condition="'$(CdaxCorePath)' == ''">$(MSBuildThisFileDirectory)external/Cdax.Core/src/Cdax.Core/Cdax.Core.csproj</CdaxCorePath>
   </PropertyGroup>
 </Project>
